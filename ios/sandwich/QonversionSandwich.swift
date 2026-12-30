@@ -351,7 +351,7 @@ public class QonversionSandwich : NSObject {
         return completion(nil, error.toSandwichError())
       }
 
-      let bridgeData: [String: Any]? = remoteConfig?.toMap().clearEmptyValues()
+      let bridgeData: [String: Any]? = remoteConfig?.toBridgeData()
       completion(bridgeData, nil)
     }
 
@@ -368,7 +368,7 @@ public class QonversionSandwich : NSObject {
         return completion(nil, error.toSandwichError())
       }
 
-      let bridgeData: [String: Any]? = remoteConfigList?.toMap().clearEmptyValues()
+      let bridgeData: [String: Any]? = remoteConfigList?.toBridgeData()
       completion(bridgeData, nil)
     }
     
@@ -381,7 +381,7 @@ public class QonversionSandwich : NSObject {
         return completion(nil, error.toSandwichError())
       }
 
-      let bridgeData: [String: Any]? = remoteConfigList?.toMap().clearEmptyValues()
+      let bridgeData: [String: Any]? = remoteConfigList?.toBridgeData()
       completion(bridgeData, nil)
     }
     

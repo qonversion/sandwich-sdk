@@ -615,20 +615,21 @@ extension SKProductDiscount {
 }
 
 extension Qonversion.RemoteConfigList {
-  func toMap() -> BridgeData {
-    return [
-      "remoteConfigs": remoteConfigs.map { $0.toMap() }
-    ]
+  func toBridgeData() -> [String: Any] {
+    return ["remoteConfigs": remoteConfigs.map { $0.toBridgeData() }]
   }
 }
 
 extension Qonversion.RemoteConfig {
-  func toMap() -> BridgeData {
-    return [
-      "payload": payload,
+  func toBridgeData() -> [String: Any] {
+    let metadata: BridgeData = [
       "experiment": experiment?.toMap(),
       "source": source.toMap()
     ]
+    var result = metadata.clearEmptyValues()
+    // Clean optional SDK metadata only. Recursing into user JSON can drop nested NSNull values.
+    result["payload"] = payload
+    return result
   }
 }
 

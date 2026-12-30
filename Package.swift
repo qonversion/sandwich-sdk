@@ -22,6 +22,14 @@ let package = Package(
                 .product(name: "Qonversion", package: "qonversion-ios-sdk")
             ],
             path: "ios/sandwich"
+        ),
+        .testTarget(
+            name: "RemoteConfigBridgeTests",
+            dependencies: [
+                "QonversionSandwich",
+                .product(name: "Qonversion", package: "qonversion-ios-sdk")
+            ],
+            path: "ios/Tests/RemoteConfig"
         )
     ]
 )
